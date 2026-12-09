@@ -1,0 +1,15 @@
+.git
+.gitignore
+venv
+venv2
+__pycache__
+*.pyc
+.DS_Store
+registrations/*
+!registrations/.gitkeep
+*.md
+!README.md
+.env
+.env.*
+account_numbers.txt
+mongo_query.json
