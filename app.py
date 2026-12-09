@@ -34,16 +34,15 @@ def normalize_image_for_verification(image_path):
     except Exception as e:
         print(f"Could not normalize image at {image_path}. Error: {e}")
 
-# --- IMPORTANT: Configure Tesseract Path if needed (Windows local only) ---
-if os.name == 'nt':
-    try:
-        pytesseract.pytesseract.tesseract_cmd = r'C:\\Program Files\\Tesseract-OCR\\tesseract.exe'
-    except Exception:
-        print("Tesseract not found at default location. Please update the path in app.py if needed.")
+# --- IMPORTANT: Configure Tesseract Path if needed ---
+try:
+    pytesseract.pytesseract.tesseract_cmd = r'C:\\Program Files\\Tesseract-OCR\\tesseract.exe'
+except Exception:
+    print("Tesseract not found at default location. Please update the path in app.py if you have it installed elsewhere.")
 
 app = Flask(__name__)
-# Use eventlet for WebSocket stability; allow any origin for free-host deployments
-socketio = SocketIO(app, async_mode='eventlet', cors_allowed_origins='*')
+# Use eventlet for WebSocket stability
+socketio = SocketIO(app, async_mode='eventlet')
 
 # --- Configuration ---
 REGISTRATIONS_DIR = 'registrations'
@@ -241,6 +240,4 @@ def verify_with_id():
 
 
 if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 7860))
-    debug = os.environ.get('FLASK_DEBUG', '0') == '1'
-    socketio.run(app, host='0.0.0.0', port=port, debug=debug)
+    socketio.run(app, debug=True)
